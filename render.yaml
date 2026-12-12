@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: churne
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: CHURNE_DB_PATH
+        value: /tmp/churne.db

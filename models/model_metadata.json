@@ -1,0 +1,433 @@
+{
+  "project": {
+    "name": "CHURN\u00c9",
+    "tagline": "Customer Intelligence & Retention",
+    "model_version": "churn-gradient-boosting-16320c-v2.0",
+    "api_model_version": "1.0.0",
+    "trained_at": "2026-12-12T11:02:54.181648+00:00",
+    "training_date_display": "12 December 2026",
+    "random_state": 42,
+    "python": "3.13.3",
+    "scikit_learn": "1.9.1",
+    "pandas": "3.1.1",
+    "numpy": "2.5.5"
+  },
+  "dataset": {
+    "name": "IBM Telco Customer Churn",
+    "source": "https://github.com/IBM/telco-customer-churn-on-icp4d",
+    "raw_rows": 7043,
+    "rows_after_cleaning": 7043,
+    "duplicate_customer_ids_removed": 0,
+    "churn_count": 1869,
+    "churn_rate": 0.2654,
+    "missing_total_charges": 11,
+    "train_rows": 5634,
+    "test_rows": 1409,
+    "test_churn_rate": 0.2654,
+    "sha256": "16320c9c1ec72448db59aa0a26a0b95401046bef5d02fd3aeb906448e3055e91"
+  },
+  "model": {
+    "name": "Gradient Boosting",
+    "algorithm": "GradientBoostingClassifier",
+    "threshold": 0.19,
+    "threshold_method": "F1.5-optimal on out-of-fold training predictions; beta=1.5 leans toward recall.",
+    "selection_method": "Highest out-of-fold PR-AUC (average precision) across 5-fold StratifiedKFold predictions. ROC-AUC, Brier score, ECE and log loss are reported alongside it; the holdout was not used to select the model.",
+    "selection_note": "PR-AUC is the pre-declared primary selection metric because it focuses on the minority churn class. The holdout is read once after selection; a model with a slightly higher holdout ROC-AUC is not retroactively selected.",
+    "selection_metric": "OOF PR-AUC",
+    "selection_score": 0.6629,
+    "best_params": {
+      "subsample": 0.8,
+      "n_estimators": 160,
+      "min_samples_leaf": 10,
+      "max_depth": 3,
+      "learning_rate": 0.03
+    },
+    "input_features": [
+      "Partner",
+      "Dependents",
+      "tenure",
+      "PhoneService",
+      "MultipleLines",
+      "InternetService",
+      "OnlineSecurity",
+      "OnlineBackup",
+      "DeviceProtection",
+      "TechSupport",
+      "StreamingTV",
+      "StreamingMovies",
+      "Contract",
+      "PaperlessBilling",
+      "PaymentMethod",
+      "MonthlyCharges",
+      "TotalCharges"
+    ],
+    "excluded_sensitive_features": [
+      "gender",
+      "SeniorCitizen"
+    ],
+    "n_input_features": 17,
+    "n_transformed_features": 51,
+    "risk_bands": {
+      "low": {
+        "min": 0.0,
+        "max": 0.19,
+        "label": "Low risk"
+      },
+      "medium": {
+        "min": 0.19,
+        "max": 0.6,
+        "label": "Medium risk"
+      },
+      "high": {
+        "min": 0.6,
+        "max": 1.000001,
+        "label": "High risk"
+      }
+    },
+    "majority_class_accuracy": 0.7346,
+    "test_metrics": {
+      "threshold": 0.19,
+      "accuracy": 0.7062,
+      "precision": 0.4705,
+      "recall": 0.8529,
+      "f1": 0.6065,
+      "roc_auc": 0.8457,
+      "brier": 0.1355,
+      "log_loss": 0.4168,
+      "confusion_matrix": {
+        "tn": 676,
+        "fp": 359,
+        "fn": 55,
+        "tp": 319
+      },
+      "n": 1409,
+      "observed_churn_rate": 0.2654,
+      "predicted_positive_rate": 0.4812,
+      "pr_auc": 0.6585,
+      "ece": 0.0153
+    },
+    "validation_metrics": {
+      "threshold": 0.19,
+      "accuracy": 0.7135,
+      "precision": 0.4782,
+      "recall": 0.8716,
+      "f1": 0.6175,
+      "roc_auc": 0.8477,
+      "brier": 0.1343,
+      "log_loss": 0.4141,
+      "confusion_matrix": {
+        "tn": 2717,
+        "fp": 1422,
+        "fn": 192,
+        "tp": 1303
+      },
+      "n": 5634,
+      "observed_churn_rate": 0.2654,
+      "predicted_positive_rate": 0.4837,
+      "pr_auc": 0.6629,
+      "ece": 0.015
+    },
+    "roc_auc_ci": {
+      "low": 0.8226,
+      "high": 0.8678,
+      "method": "300 bootstrap resamples, 95% percentile interval"
+    },
+    "calibration": {
+      "points": [
+        {
+          "predicted": 0.0254,
+          "observed": 0.0142,
+          "count": 141
+        },
+        {
+          "predicted": 0.0363,
+          "observed": 0.0071,
+          "count": 141
+        },
+        {
+          "predicted": 0.0545,
+          "observed": 0.0567,
+          "count": 141
+        },
+        {
+          "predicted": 0.0926,
+          "observed": 0.0993,
+          "count": 141
+        },
+        {
+          "predicted": 0.1436,
+          "observed": 0.1631,
+          "count": 141
+        },
+        {
+          "predicted": 0.2227,
+          "observed": 0.1929,
+          "count": 140
+        },
+        {
+          "predicted": 0.3338,
+          "observed": 0.3546,
+          "count": 141
+        },
+        {
+          "predicted": 0.4452,
+          "observed": 0.4539,
+          "count": 141
+        },
+        {
+          "predicted": 0.5676,
+          "observed": 0.5532,
+          "count": 141
+        },
+        {
+          "predicted": 0.7484,
+          "observed": 0.7589,
+          "count": 141
+        }
+      ],
+      "brier": 0.1355,
+      "ece": 0.0153,
+      "note": "Calibration is measured on the held-out test set. Probabilities are model estimates, not guarantees."
+    },
+    "calibration_method": "No post-hoc calibration wrapper. class_weight='balanced' was removed from all candidate estimators so predicted probabilities preserve the observed base rate. Out-of-fold ECE is reported for the selected model; if it had exceeded 0.05, a CalibratedClassifierCV would be fitted inside CV and the base tree estimator retained for SHAP.",
+    "fairness": {
+      "groups": [
+        {
+          "attribute": "Gender",
+          "group": "Female",
+          "n": 687,
+          "observed_churn_rate": 0.2809,
+          "predicted_positive_rate": 0.4803,
+          "precision": 0.4879,
+          "recall": 0.8342,
+          "f1": 0.6157,
+          "roc_auc": 0.8458
+        },
+        {
+          "attribute": "Gender",
+          "group": "Male",
+          "n": 722,
+          "observed_churn_rate": 0.2507,
+          "predicted_positive_rate": 0.482,
+          "precision": 0.454,
+          "recall": 0.8729,
+          "f1": 0.5974,
+          "roc_auc": 0.8466
+        },
+        {
+          "attribute": "Senior citizen status",
+          "group": "Non-senior",
+          "n": 1187,
+          "observed_churn_rate": 0.2325,
+          "predicted_positive_rate": 0.4339,
+          "precision": 0.4369,
+          "recall": 0.8152,
+          "f1": 0.5689,
+          "roc_auc": 0.8478
+        },
+        {
+          "attribute": "Senior citizen status",
+          "group": "Senior",
+          "n": 222,
+          "observed_churn_rate": 0.4414,
+          "predicted_positive_rate": 0.7342,
+          "precision": 0.5767,
+          "recall": 0.9592,
+          "f1": 0.7203,
+          "roc_auc": 0.7851
+        }
+      ],
+      "disparities": [
+        {
+          "attribute": "Gender",
+          "demographic_parity_difference": 0.0017,
+          "equal_opportunity_difference": 0.0387,
+          "flag": "Within tolerance"
+        },
+        {
+          "attribute": "Senior citizen status",
+          "demographic_parity_difference": 0.3003,
+          "equal_opportunity_difference": 0.144,
+          "flag": "Review"
+        }
+      ],
+      "tolerance_note": "Exploratory review rule: investigate when the demographic-parity or equal-opportunity gap exceeds 10 percentage points. Large gaps are not dismissed as noise; they require checking base rates, proxy features and the action policy.",
+      "base_rate_context": "Across the full dataset, Senior citizens churn at 41.68% (n=1,142) versus 23.61% (n=5,901) for non-seniors. On the holdout, Senior citizens churn at 44.14% (n=222) versus 23.25% (n=1,187) for non-seniors \u2014 a 20.9 percentage-point observed base-rate gap. That is not small-sample noise. With base rates this different, exact demographic parity is mathematically incompatible with a well-calibrated model: a model that tracks the observed outcome will predict more positives in the higher-base-rate group. SeniorCitizen is excluded from model inputs, but correlated proxies such as month-to-month contracts, fiber-optic service, electronic-check payment, tenure and charges still drive the higher predicted-positive rate and the equal-opportunity gap. The audit is a prompt for review and mitigation, not proof of intentional discrimination.",
+      "base_rate_gap_pp": 20.89,
+      "governance_note": "Gender and senior-citizen status are excluded from model inputs. They are used only to audit outcomes after prediction and are never used to rank or target retention offers.",
+      "threshold": 0.19
+    },
+    "drift": {
+      "reference_window": "Training split (80%)",
+      "monitoring_window": "Held-out evaluation split (20%)",
+      "production_status": "No production traffic connected. This demonstrates the monitoring method on a held-out validation window.",
+      "features": [
+        {
+          "feature": "tenure",
+          "type": "numeric",
+          "psi": 0.0016,
+          "status": "Stable"
+        },
+        {
+          "feature": "MonthlyCharges",
+          "type": "numeric",
+          "psi": 0.0058,
+          "status": "Stable"
+        },
+        {
+          "feature": "TotalCharges",
+          "type": "numeric",
+          "psi": 0.004,
+          "status": "Stable"
+        },
+        {
+          "feature": "Contract",
+          "type": "categorical",
+          "psi": 0.0001,
+          "status": "Stable"
+        },
+        {
+          "feature": "InternetService",
+          "type": "categorical",
+          "psi": 0.0002,
+          "status": "Stable"
+        },
+        {
+          "feature": "PaymentMethod",
+          "type": "categorical",
+          "psi": 0.0004,
+          "status": "Stable"
+        }
+      ],
+      "thresholds": {
+        "stable": "< 0.10",
+        "monitor": "0.10 \u2013 0.25",
+        "investigate": "> 0.25"
+      },
+      "note": "The public Telco dataset has no event timestamp, so this is not a time-based drift measurement."
+    },
+    "limitations": [
+      "The IBM Telco dataset is a public, cross-sectional sample without event timestamps; it does not represent any specific company's live customer base.",
+      "Predictions are statistical associations and must not be read as causal effects or guaranteed outcomes.",
+      "Gender and senior-citizen status are excluded from model features. Fairness metrics are observational; large gaps can reflect genuine base-rate differences and correlated proxy features, and require review rather than being dismissed as noise.",
+      "The model is trained on one historical snapshot and needs periodic recalibration and drift review before production use.",
+      "Feedback is stored separately and never automatically retrained into the production model; retraining requires a reviewed pipeline run.",
+      "Revenue and ROI calculations are hypothetical scenarios driven by user assumptions, not measured business savings.",
+      "The model is a decision-support aid. Retention actions should remain human-reviewed and compliant with local policy."
+    ],
+    "plots": {
+      "churn_distribution": "churn_distribution.png",
+      "contract_churn": "contract_churn.png",
+      "tenure_churn": "tenure_churn.png",
+      "monthly_charges_churn": "monthly_charges_churn.png",
+      "correlation_heatmap": "correlation_heatmap.png",
+      "support_services_churn": "support_services_churn.png",
+      "model_comparison": "model_comparison.png",
+      "roc_curves": "roc_curves.png",
+      "pr_curves": "pr_curves.png",
+      "confusion_matrix": "confusion_matrix.png",
+      "calibration": "calibration.png",
+      "shap_importance": "shap_importance.png",
+      "shap_beeswarm": "shap_beeswarm.png"
+    }
+  },
+  "segmentation": {
+    "names": {
+      "0": "At-risk early premium",
+      "1": "Stable early value",
+      "2": "Stable tenured premium",
+      "3": "At-risk early value",
+      "4": "Stable tenured value"
+    },
+    "profiles": [
+      {
+        "segment_id": 0,
+        "name": "At-risk early premium",
+        "n": 1002,
+        "share": 17.78,
+        "churn_rate": 0.498,
+        "avg_tenure": 19.1,
+        "avg_monthly_charges": 87.88,
+        "avg_total_charges": 1686.83,
+        "avg_support_services": 1.18,
+        "avg_streaming_services": 1.59,
+        "profile_hint": "Early tenure \u00b7 premium monthly spend \u00b7 supported"
+      },
+      {
+        "segment_id": 1,
+        "name": "Stable early value",
+        "n": 1451,
+        "share": 25.75,
+        "churn_rate": 0.111,
+        "avg_tenure": 28.6,
+        "avg_monthly_charges": 22.96,
+        "avg_total_charges": 664.52,
+        "avg_support_services": 0.11,
+        "avg_streaming_services": 0.03,
+        "profile_hint": "Early tenure \u00b7 value monthly spend \u00b7 self-serve"
+      },
+      {
+        "segment_id": 2,
+        "name": "Stable tenured premium",
+        "n": 1068,
+        "share": 18.96,
+        "churn_rate": 0.1526,
+        "avg_tenure": 61.3,
+        "avg_monthly_charges": 98.81,
+        "avg_total_charges": 6048.07,
+        "avg_support_services": 2.8,
+        "avg_streaming_services": 1.81,
+        "profile_hint": "Tenured tenure \u00b7 premium monthly spend \u00b7 supported"
+      },
+      {
+        "segment_id": 3,
+        "name": "At-risk early value",
+        "n": 1249,
+        "share": 22.17,
+        "churn_rate": 0.4588,
+        "avg_tenure": 10.1,
+        "avg_monthly_charges": 63.34,
+        "avg_total_charges": 637.21,
+        "avg_support_services": 0.71,
+        "avg_streaming_services": 0.22,
+        "profile_hint": "Early tenure \u00b7 value monthly spend \u00b7 self-serve"
+      },
+      {
+        "segment_id": 4,
+        "name": "Stable tenured value",
+        "n": 864,
+        "share": 15.34,
+        "churn_rate": 0.1146,
+        "avg_tenure": 51.4,
+        "avg_monthly_charges": 69.23,
+        "avg_total_charges": 3534.69,
+        "avg_support_services": 2.28,
+        "avg_streaming_services": 0.63,
+        "profile_hint": "Tenured tenure \u00b7 value monthly spend \u00b7 supported"
+      }
+    ],
+    "features": [
+      "tenure",
+      "MonthlyCharges",
+      "TotalCharges",
+      "AvgMonthlySpend",
+      "ServiceCount",
+      "SupportServices",
+      "StreamingServices"
+    ],
+    "medians": {
+      "tenure": 29.0,
+      "MonthlyCharges": 70.5,
+      "TotalCharges": 1398.125,
+      "AvgMonthlySpend": 70.58866637323943,
+      "ServiceCount": 3.0,
+      "SupportServices": 1.0,
+      "StreamingServices": 1.0
+    },
+    "silhouette": 0.3306,
+    "n_clusters": 5,
+    "fit_rows": 5634,
+    "note": "K-means on seven behavioural features after StandardScaler. The scaler and cluster centres are fitted on the training rows only; labels are assigned to all customers for visualization and analytics. Cluster IDs are never inputs to the churn classifier. Segment names are descriptive labels generated from cluster statistics, not ground-truth categories."
+  },
+  "training_duration_seconds": 354.9
+}
